@@ -25,7 +25,7 @@ export const SITE = {
   // leave a link empty ('') and its icon stays hidden
   social: {
     instagram: 'https://www.instagram.com/revoraconnect/',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/company/revora-healthcare/',
     facebook: '',
     youtube: 'https://www.youtube.com/@revorahealthcare',
   },
