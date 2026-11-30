@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import dns from 'node:dns/promises';
 import nodemailer from 'nodemailer';
 import { CV_MAX_BYTES, CV_TYPES, ENQUIRIES, enquiryLines, isEnquiryKind, normalisePhone, type EnquiryField } from '@/lib/enquiry';
 import { SITE, SITE_URL } from '@/lib/seo';
@@ -21,11 +22,20 @@ import { canSave, saveEnquiry } from '@/lib/sanity-write';
  * the forms open the visitor's email app instead.
  */
 
-const smtp = () => {
+const smtp = async () => {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
   const port = Number(SMTP_PORT) || 465;
-  return nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
+  // Look the mail server up the usual (system) way and connect to that address. Nodemailer's own
+  // lookup waits for an IPv6 answer too, which some networks never send, so sending timed out.
+  // The certificate is still checked against the real host name.
+  let host = SMTP_HOST;
+  try {
+    host = (await dns.lookup(SMTP_HOST)).address;
+  } catch {
+    // leave it to nodemailer's own lookup
+  }
+  return nodemailer.createTransport({ host, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS }, tls: { servername: SMTP_HOST } });
 };
 
 // Spam protection, part 1: a few submissions per address per 10 minutes. Kept in memory, so it
@@ -49,7 +59,7 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
 const fail = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status });
 
 export async function POST(request: NextRequest) {
-  const transport = smtp();
+  const transport = await smtp();
   if (!transport && !canSave) return fail(503, 'not-configured');
 
   let form: FormData;
