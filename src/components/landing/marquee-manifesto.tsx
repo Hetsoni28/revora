@@ -116,11 +116,15 @@ export function Manifesto() {
   return (
     <section id="philosophy" className="relative isolate flex min-h-svh items-center overflow-hidden bg-white px-5 py-24 tablet:px-8 tablet:py-28">
       {/* a full screen tall (svh: the visible height, so phone toolbars don't cut it), copy centred */}
-      {/* eye-drop filling line behind the copy; a white wash from the left keeps the text crisp */}
+      {/* eye-drop filling line behind the copy; a white wash from the left keeps the text crisp.
+          The same original file as the welcome intro's backdrop (98 KB WebP), loaded eagerly: one
+          download serves both, and it can be the page's largest paint while the intro is up. */}
       <Image
         src="/images/photos/eye-drop-filling-line.webp"
         alt=""
         fill
+        unoptimized
+        loading="eager"
         sizes="100vw"
         className="-z-20 object-cover object-[70%_center] tablet-lg:object-right"
       />

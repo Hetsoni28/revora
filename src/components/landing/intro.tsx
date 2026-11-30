@@ -178,7 +178,8 @@ export function Intro({ onReveal }: { onReveal?: () => void }) {
         >
           {/* the filling line, dim and slowly drifting, like an opening shot */}
           <motion.div aria-hidden className="absolute inset-0" initial={{ scale: 1.12 }} animate={{ scale: 1.02 }} transition={{ duration: 9, ease: 'linear' }}>
-            <Image src="/images/photos/eye-drop-filling-line.webp" alt="" fill priority sizes="100vw" className="object-cover object-[70%_50%] opacity-[0.32] saturate-[0.7]" />
+            {/* a plain background (98 KB WebP): as an <Image> it measured 0 px wide whenever the intro was hidden, which Next.js flags */}
+            <div className="absolute inset-0 bg-[url('/images/photos/eye-drop-filling-line.webp')] bg-cover bg-[position:70%_50%] opacity-[0.32] saturate-[0.7]" />
           </motion.div>
           <div aria-hidden className="absolute inset-0 bg-linear-to-b from-[#041A33]/85 via-[#041A33]/70 to-[#041A33]/95" />
           {/* a soft pool of light where the drop will fall */}
