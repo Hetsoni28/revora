@@ -102,7 +102,7 @@ export default function RootLayout({
         {/* Runs before the first paint: returning visitors never see the intro curtain flash while scripts load. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var k='revora-intro-seen',t=+localStorage.getItem(k);if(sessionStorage.getItem(k)==='1'||(t&&Date.now()-t<2592e6)||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-intro-seen','')}catch(e){}`,
+            __html: `try{if(sessionStorage.getItem('revora-intro-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-intro-seen','')}catch(e){}`,
           }}
         />
       </head>
