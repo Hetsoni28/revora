@@ -27,7 +27,7 @@ export const SITE = {
     instagram: 'https://www.instagram.com/revoraconnect/',
     linkedin: '',
     facebook: '',
-    youtube: '',
+    youtube: 'https://www.youtube.com/@revorahealthcare',
   },
   /** The office's Google Maps business listing (Revora Healthcare Private Limited). */
   map: {
