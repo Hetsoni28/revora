@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Optimised images are re-generated at most monthly (default is 4 hours).
     minimumCacheTTL: 2678400,
+    // `next dev` only: some Indian mobile and broadband networks reach IPv4 sites through an IPv6 address
+    // (64:ff9b::…) that Next.js takes for a private one, so Sanity photos fail with a 400. The live site
+    // keeps the check on.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
     remotePatterns: [
       {
         protocol: "https",
