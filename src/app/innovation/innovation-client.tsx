@@ -14,7 +14,7 @@ import { FaqList, InnovationProductCard, NeedTiles, PromoBanner } from '@/compon
 
 
 const NEEDS = [
-  { label: 'Defence personnel', image: '/images/innovation/defence-snow.webp', alt: 'Soldiers in winter gear in a snowy forest', href: '/innovation/hypothermia-kit' },
+  { label: 'Defence personnel', image: '/images/innovation/defence-winter.webp', alt: 'Two soldiers in winter gear in a snowy forest, faces blurred', href: '/innovation/hypothermia-kit' },
   { label: 'Trekking & outdoors', image: '/images/innovation/outdoor-trek.webp', alt: 'Trekkers climbing a snowy Himalayan trail', href: '/innovation/sleeping-bag-warmer' },
   { label: 'Industrial workforce', image: '/images/innovation/industrial-snow.webp', alt: 'Workers in safety vests clearing snow', href: '/innovation/cooling-vest' },
   { label: 'Everyday comfort', image: '/images/innovation/warm-hands.webp', alt: 'Mittened hands holding a warm cup in the snow', href: '/innovation/quiqool-cool-pack' },
