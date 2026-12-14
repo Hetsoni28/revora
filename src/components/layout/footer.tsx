@@ -119,7 +119,7 @@ export function Footer() {
           <div>
             {/* logo stays in its original colours on a white tile */}
             <span className="inline-block rounded-2xl bg-white px-5 py-3.5">
-              <Image src="/logo.png" alt="Revora" width={1024} height={341} className="h-8 w-auto" />
+              <Image src="/logo.png" alt="Revora" width={1024} height={341} sizes="100px" className="h-8 w-auto" />
             </span>
             <p className="mt-6 max-w-sm font-sans text-[14.5px] leading-[1.7] text-white/65">
               Revora Healthcare Pvt. Ltd. is an Ahmedabad-based pharmaceutical company that develops, manufactures and markets medicines across

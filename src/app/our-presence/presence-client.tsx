@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Building2, Factory, MapPin, Navigation } from 'lucide-react';
 import { expoOut } from '@/lib/easings';
-import { FadeUp } from '@/components/ui/primitives';
+import { HeroRise } from '@/components/ui/primitives';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
@@ -82,15 +82,15 @@ export function PresenceClient() {
                 lines={['Rooted in Ahmedabad.', 'Growing beyond.']}
                 highlight={{ 'Ahmedabad.': 'text-revora-cobalt' }}
               />
-              <FadeUp delay={0.5}>
+              <HeroRise delay={0.3}>
                 <p className="mt-7 max-w-xl font-sans text-[17px] leading-[1.7] text-revora-slate-light">
                   An Ahmedabad headquarters, a WHO-GMP manufacturing facility, and partners across India and abroad.
                 </p>
-              </FadeUp>
-              <FadeUp delay={0.6} className="mt-9 flex flex-wrap gap-3">
+              </HeroRise>
+              <HeroRise delay={0.4} className="mt-9 flex flex-wrap gap-3">
                 <Button href="#ahmedabad" arrow="down" magnetic>Ahmedabad HQ</Button>
                 <Button href="/our-presence/domestic-network" variant="outline">Domestic network</Button>
-              </FadeUp>
+              </HeroRise>
             </div>
             <RouteCard />
           </div>
@@ -134,13 +134,13 @@ function FacilityCard({ f }: { f: (typeof FACILITIES)[number] }) {
           <div className="logo-wall absolute inset-x-0 top-0 grid h-[62%] grid-cols-3 gap-2 bg-white p-3">
             {f.images.map((src) => (
               <div key={src} className="relative mt-10 rounded-xl bg-[#F6F9FC]">
-                <Image src={src} alt="" fill loading="eager" sizes="200px" className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.06]" />
+                <Image src={src} alt="" fill loading="eager" fetchPriority="low" sizes="200px" className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.06]" />
               </div>
             ))}
           </div>
         ) : (
           <div className="absolute inset-0">
-            <Image src={f.images[0]} alt="" fill loading="eager" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-1200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
+            <Image src={f.images[0]} alt="" fill loading="eager" fetchPriority="low" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-1200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]" />
           </div>
         )}
         <div aria-hidden className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-revora-cobalt-deep to-transparent ${f.logos ? 'top-[62%] via-revora-cobalt-deep' : 'top-0 via-revora-cobalt-deep/40'}`} />
@@ -195,11 +195,9 @@ const PINS = [
 function RouteCard() {
   const reduce = useReducedMotion();
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 1.1, delay: 0.25, ease: expoOut }}
-      className="relative mx-auto aspect-13/11 w-full max-w-150 overflow-hidden rounded-[28px] bg-revora-cobalt-deep shadow-[0_40px_80px_-40px_rgba(11,74,143,0.6)] tablet:rounded-[32px]"
+    <div
+      style={{ animationDelay: '0.2s' }}
+      className="rise relative mx-auto aspect-13/11 w-full max-w-150 overflow-hidden rounded-[28px] bg-revora-cobalt-deep shadow-[0_40px_80px_-40px_rgba(11,74,143,0.6)] tablet:rounded-[32px]"
     >
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(58,130,200,0.55),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(215,38,46,0.2),transparent_55%)]" />
       <svg viewBox="0 0 520 440" className="absolute inset-0 h-full w-full" aria-hidden>
@@ -252,7 +250,7 @@ function RouteCard() {
       <p className="absolute bottom-5 right-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45 tablet:bottom-7 tablet:right-7">
         Serving across India
       </p>
-    </motion.div>
+    </div>
   );
 }
 

@@ -180,7 +180,7 @@ export function Navbar() {
           {/* ── main row ── */}
           <nav className="relative mx-auto flex max-w-330 items-center justify-between px-5 py-2.5 tablet:px-8 tablet:py-3">
             <Link href="/" aria-label="Revora Healthcare — home" className="flex shrink-0 items-center gap-3">
-              <Image src="/logo.png" alt="Revora" width={1024} height={341} loading="eager" className="h-7 w-auto tablet:h-8" />
+              <Image src="/logo.png" alt="Revora" width={1024} height={341} sizes="100px" loading="eager" className="h-7 w-auto tablet:h-8" />
               <span className="hidden items-center gap-3 sm:flex">
                 <span className="h-7 w-px bg-revora-cobalt/25" aria-hidden />
                 <span className="flex flex-col font-sans text-[10.5px] font-semibold uppercase leading-[1.35] tracking-[0.22em] text-revora-cobalt">

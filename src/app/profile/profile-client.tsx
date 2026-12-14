@@ -1,10 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Building2, CalendarDays, Factory, Globe2, Layers, Mail, MapPin, Phone } from 'lucide-react';
 import { SITE } from '@/lib/seo';
-import { expoOut } from '@/lib/easings';
 import { INNOVATION_CATEGORIES } from '@/lib/innovation-products';
 import type { Catalogue } from '@/lib/catalogue';
 import { useCatalogue } from '@/components/catalogue/catalogue-context';
@@ -78,7 +76,6 @@ const portfolioRows = ({ products, categories, innovation }: Catalogue) => [
 ];
 
 export function ProfileClient() {
-  const reduce = useReducedMotion();
   const catalogue = useCatalogue();
   const AT_A_GLANCE = atAGlance(catalogue);
   const PORTFOLIO = portfolioRows(catalogue);
@@ -99,16 +96,14 @@ export function ProfileClient() {
         }
         visual={
           /* ID-card style summary */
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40, rotate: -2 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
-            transition={{ duration: 1.1, delay: 0.2, ease: expoOut }}
-            className="relative isolate mx-auto w-full max-w-130 overflow-hidden rounded-[28px] bg-revora-cobalt-deep p-8 text-white shadow-[0_40px_80px_-40px_rgba(11,74,143,0.6)] tablet:rounded-[32px] tablet:p-10"
+          <div
+            style={{ animationDelay: '0.2s' }}
+            className="rise relative isolate mx-auto w-full max-w-130 overflow-hidden rounded-[28px] bg-revora-cobalt-deep p-8 text-white shadow-[0_40px_80px_-40px_rgba(11,74,143,0.6)] tablet:rounded-[32px] tablet:p-10"
           >
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(58,130,200,0.55),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(215,38,46,0.22),transparent_55%)]" />
             <div className="flex items-center justify-between gap-4">
               <span className="rounded-2xl bg-white px-4 py-2.5">
-                <Image src="/logo.png" alt="Revora" width={1024} height={341} loading="eager" className="h-7 w-auto" />
+                <Image src="/logo.png" alt="Revora" width={1024} height={341} sizes="100px" loading="eager" className="h-7 w-auto" />
               </span>
               <span className="rounded-full bg-white/10 px-3 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-revora-cobalt-pale">Est. 2026</span>
             </div>
@@ -122,7 +117,7 @@ export function ProfileClient() {
                 </div>
               ))}
             </dl>
-          </motion.div>
+          </div>
         }
       />
 

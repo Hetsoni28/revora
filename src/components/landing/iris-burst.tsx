@@ -105,20 +105,11 @@ export function IrisBurst({ className }: { className?: string }) {
 
       {/* rotating rings of dots */}
       {RINGS.map((ring, k) => (
-        <motion.g
+        // opens and turns in CSS (see .iris-ring), so it starts at first paint and costs no script time
+        <g
           key={k}
-          style={{ originX: '50%', originY: '50%', transformBox: 'view-box' }}
-          initial={reduce ? false : { opacity: 0, scale: 0.85, rotate: ring.dir * -20 }}
-          animate={
-            reduce
-              ? undefined
-              : { opacity: 1, scale: 1, rotate: [ring.dir * -20 + 0, ring.dir * 340] }
-          }
-          transition={{
-            opacity: { duration: 1.2, delay: 0.5 + k * 0.09 },
-            scale: { duration: 1.6, delay: 0.5 + k * 0.09, ease: [0.16, 1, 0.3, 1] },
-            rotate: { duration: ring.dur, ease: 'linear', repeat: Infinity },
-          }}
+          className="iris-ring"
+          style={{ '--turn': `${ring.dir * 360}deg`, animationDelay: `${(0.3 + k * 0.09).toFixed(2)}s, 0s`, animationDuration: `1.6s, ${ring.dur}s` } as React.CSSProperties}
         >
           {ring.dots.map((d, i) => (
             <circle
@@ -130,7 +121,7 @@ export function IrisBurst({ className }: { className?: string }) {
               opacity={TONE[ring.tone].opacity}
             />
           ))}
-        </motion.g>
+        </g>
       ))}
 
       {/* fade outer rings into the canvas */}
@@ -140,35 +131,32 @@ export function IrisBurst({ className }: { className?: string }) {
       <circle cx={C} cy={C} r={110} fill="#3A82C8" opacity={0.35} filter="url(#soft)" />
 
       {/* iris + pupil follow the cursor */}
-      <motion.g
-        style={{ x: irisX, y: irisY }}
-        initial={reduce ? false : { scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
-      >
-        <g style={{ transformOrigin: `${C}px ${C}px` }}>
-          <circle cx={C} cy={C} r={104} fill="url(#iris-g)" />
-          {/* iris fibres */}
-          {FIBRES.map((f, i) => (
-            <line
-              key={i}
-              x1={f.x1}
-              y1={f.y1}
-              x2={f.x2}
-              y2={f.y2}
-              stroke="#E8F1F9"
-              strokeOpacity={f.strong ? 0.28 : 0.12}
-              strokeWidth={1.2}
-            />
-          ))}
-          <circle cx={C} cy={C} r={104} fill="none" stroke="#08356A" strokeWidth={5} />
-        </g>
-        <motion.circle cx={C} cy={C} r={40} fill="#1E242B" style={{ x: pupilX, y: pupilY }} />
-        <motion.g style={{ x: glintX, y: glintY }}>
-          <ellipse cx={C - 30} cy={C - 34} rx={18} ry={12} fill="#fff" opacity={0.9} transform={`rotate(-30 ${C - 30} ${C - 34})`} />
-          <circle cx={C + 26} cy={C + 22} r={5} fill="#fff" opacity={0.6} />
+      <g className="iris-eye">
+        <motion.g style={{ x: irisX, y: irisY }}>
+          <g style={{ transformOrigin: `${C}px ${C}px` }}>
+            <circle cx={C} cy={C} r={104} fill="url(#iris-g)" />
+            {/* iris fibres */}
+            {FIBRES.map((f, i) => (
+              <line
+                key={i}
+                x1={f.x1}
+                y1={f.y1}
+                x2={f.x2}
+                y2={f.y2}
+                stroke="#E8F1F9"
+                strokeOpacity={f.strong ? 0.28 : 0.12}
+                strokeWidth={1.2}
+              />
+            ))}
+            <circle cx={C} cy={C} r={104} fill="none" stroke="#08356A" strokeWidth={5} />
+          </g>
+          <motion.circle cx={C} cy={C} r={40} fill="#1E242B" style={{ x: pupilX, y: pupilY }} />
+          <motion.g style={{ x: glintX, y: glintY }}>
+            <ellipse cx={C - 30} cy={C - 34} rx={18} ry={12} fill="#fff" opacity={0.9} transform={`rotate(-30 ${C - 30} ${C - 34})`} />
+            <circle cx={C + 26} cy={C + 22} r={5} fill="#fff" opacity={0.6} />
+          </motion.g>
         </motion.g>
-      </motion.g>
+      </g>
     </svg>
   );
 }

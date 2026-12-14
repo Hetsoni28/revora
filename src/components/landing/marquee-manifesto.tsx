@@ -66,7 +66,7 @@ export function BrandMarquee() {
                   aria-label={p.name}
                   className="relative mx-6 block h-14 w-44 transition-transform duration-500 hover:scale-110 tablet:mx-10 tablet:h-20 tablet:w-60"
                 >
-                  <Image unoptimized loading="eager" src={p.logo} alt={`${p.name} ${productKind(p)} logo`} fill sizes="240px" className="object-contain" />
+                  <Image unoptimized loading="eager" fetchPriority="low" src={p.logo} alt={`${p.name} ${productKind(p)} logo`} fill sizes="240px" className="object-contain" />
                 </Link>
                 <Tick className="h-5 w-6 text-revora-crimson tablet:h-6 tablet:w-8" />
               </span>
@@ -124,7 +124,7 @@ export function Manifesto() {
         alt=""
         fill
         unoptimized
-        loading="eager"
+        loading="eager" fetchPriority="low"
         sizes="100vw"
         className="-z-20 object-cover object-[70%_center] tablet-lg:object-right"
       />

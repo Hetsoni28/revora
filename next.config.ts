@@ -36,6 +36,11 @@ const nextConfig: NextConfig = {
       // Product URLs first published with a spelling mistake (see RENAMED_SLUGS in lib/catalogue.ts).
       { source: "/products/revgel", destination: "/products/revogel", statusCode: 301 },
       { source: "/products/revfresh", destination: "/products/revofresh", statusCode: 301 },
+      // Easy misspellings of the plain-text versions for AI assistants (see lib/llms.ts).
+      { source: "/llm.txt", destination: "/llms.txt", permanent: true },
+      { source: "/llm-full.txt", destination: "/llms-full.txt", permanent: true },
+      { source: "/llm.full.txt", destination: "/llms-full.txt", permanent: true },
+      { source: "/llms.full.txt", destination: "/llms-full.txt", permanent: true },
     ];
   },
   async headers() {

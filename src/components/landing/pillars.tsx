@@ -133,6 +133,7 @@ function PillarCard({ p, i, body }: { p: (typeof PILLARS)[number]; i: number; bo
           fill
           // the top row can be the largest thing on screen when the page opens, so don't lazy-load it
           loading={wide ? 'lazy' : 'eager'}
+          fetchPriority="low"
           sizes={wide ? '(min-width: 1024px) 1320px, 100vw' : '(min-width: 1024px) 60vw, 100vw'}
           className={`object-cover ${p.focus} transition-transform duration-1200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]`}
         />

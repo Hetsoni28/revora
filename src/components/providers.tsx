@@ -24,6 +24,13 @@ function NetworkStatus() {
 /** Marks the page as running: until then, globals.css shows any [data-reveal] content the animations would hide. */
 function HydrationMark() {
   React.useEffect(() => {
+    // scripts came late and the fallback already showed this content: leave it on screen, don't replay it
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      const started = el.getAnimations().some((a) => a instanceof CSSAnimation && a.animationName === "revora-reveal" && Number(a.currentTime) > 1200);
+      if (!started) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) el.setAttribute("data-shown", "");
+    });
     document.documentElement.setAttribute("data-hydrated", "");
   }, []);
   return null;

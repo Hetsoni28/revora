@@ -43,7 +43,7 @@ export function FounderSection() {
                   fill
                   sizes="(min-width: 1024px) 45vw, 90vw"
                   className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
-                  loading="eager"
+                  loading="eager" fetchPriority="low"
                 />
                 
                 {/* gradient vignette at bottom */}

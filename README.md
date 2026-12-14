@@ -12,7 +12,7 @@ It opens the way the drop above does: tap the bottle, the drop lands in the eye,
 
 **Edit in Studio.** Products, therapy areas and the WhatsApp messages live in Sanity at `/studio`. Nobody touches code to change a dosage or a pack photo.
 
-**Page updates.** The site re-reads Studio every few minutes. One edit updates the product page, its search data, the sitemap and `/llms.txt` together, so they can't disagree.
+**Page updates.** The site re-reads Studio every few minutes. One edit updates the product page, its search data, the sitemap, `/llms.txt` and `/llms-full.txt` together, so they can't disagree.
 
 **Visitor enquires.** Eight forms post to one route, `/api/enquiry`. It checks for spam, emails the right inbox and files a copy in Studio.
 

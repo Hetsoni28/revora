@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { FadeUp } from './primitives';
+import { HeroRise } from './primitives';
 import { Breadcrumb, type Crumb } from './breadcrumb';
 import { SectionHeading } from './section-heading';
 import { HeroBackdrop } from './hero-backdrop';
@@ -27,13 +27,13 @@ export function PageHero({ crumbs, eyebrow, lines, highlight, text, actions, vis
   const copy = (
     <div className={background ? 'max-w-2xl' : undefined}>
       <SectionHeading level="page" tone={tone} eyebrow={eyebrow} lines={lines} highlight={highlight} />
-      <FadeUp delay={0.45}>
+      <HeroRise delay={0.3}>
         <p className={`mt-6 max-w-lg font-sans text-[17px] leading-[1.7] ${background ? 'text-white/80' : 'text-revora-slate-light'}`}>{text}</p>
-      </FadeUp>
+      </HeroRise>
       {actions && (
-        <FadeUp delay={0.55} className="mt-9 flex flex-wrap gap-3">
+        <HeroRise delay={0.4} className="mt-9 flex flex-wrap gap-3">
           {actions}
-        </FadeUp>
+        </HeroRise>
       )}
     </div>
   );
@@ -42,7 +42,7 @@ export function PageHero({ crumbs, eyebrow, lines, highlight, text, actions, vis
     return (
       // one full screen tall; the copy sits centred in the space below the fixed navbar
       <section className="relative isolate flex min-h-svh items-center overflow-hidden px-5 pb-14 pt-28 tablet:px-8 tablet:pb-16 tablet:pt-32">
-        <Image src={background.src} alt={background.alt} fill loading="eager" sizes="100vw" className="-z-20 object-cover object-[70%_center]" />
+        <Image src={background.src} alt={background.alt} fill loading="eager" fetchPriority="high" sizes="100vw" className="-z-20 object-cover object-[70%_center]" />
         {/* navy fade behind the copy: from below on phones, from the left on wider screens */}
         <div
           aria-hidden

@@ -9,7 +9,7 @@ import { CV_ACCEPT, CV_MAX_BYTES, CV_TYPES } from '@/lib/enquiry';
 import { Honeypot } from '@/components/ui/honeypot';
 import { Flag, MapPin, Rocket, Send, Sprout } from 'lucide-react';
 import { expoOut } from '@/lib/easings';
-import { FadeUp, Tick } from '@/components/ui/primitives';
+import { FadeUp, HeroRise, Tick } from '@/components/ui/primitives';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
@@ -86,23 +86,21 @@ function Hero() {
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-12 tablet-lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <SectionHeading level="page" eyebrow="Pharma careers in Ahmedabad" lines={['Proud to be', 'a Revorian.']} highlight={{ 'Revorian.': 'text-revora-cobalt' }} />
-            <FadeUp delay={0.45}>
+            <HeroRise delay={0.3}>
               <p className="mt-6 max-w-lg font-sans text-[17px] leading-[1.7] text-revora-slate-light">
                 Help us build a new-generation pharmaceutical company, from the field to the factory to the world.
               </p>
-            </FadeUp>
-            <FadeUp delay={0.55} className="mt-9 flex flex-wrap gap-3">
+            </HeroRise>
+            <HeroRise delay={0.4} className="mt-9 flex flex-wrap gap-3">
               <Button href="#apply" arrow="down" magnetic>Send your CV</Button>
               <Button href="#how-we-hire" variant="outline">How we hire</Button>
-            </FadeUp>
+            </HeroRise>
           </div>
 
           {/* brand card: the Revora tick drawing itself */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.2, ease: expoOut }}
-            className="relative isolate mx-auto min-h-[340px] w-full max-w-[560px] tablet:aspect-[5/4] tablet:min-h-0 overflow-hidden rounded-[28px] bg-revora-cobalt-deep p-8 text-white shadow-[0_40px_80px_-40px_rgba(11,74,143,0.6)] tablet:rounded-[32px] tablet:p-10"
+          <div
+            style={{ animationDelay: '0.2s' }}
+            className="rise relative isolate mx-auto min-h-[340px] w-full max-w-[560px] tablet:aspect-[5/4] tablet:min-h-0 overflow-hidden rounded-[28px] bg-revora-cobalt-deep p-8 text-white shadow-[0_40px_80px_-40px_rgba(11,74,143,0.6)] tablet:rounded-[32px] tablet:p-10"
           >
             <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(58,130,200,0.55),transparent_60%),radial-gradient(ellipse_at_bottom_left,rgba(215,38,46,0.25),transparent_55%)]" />
             <motion.svg viewBox="0 0 28 22" aria-hidden className="absolute -right-6 -top-4 h-56 w-72 text-white/10 tablet:h-64 tablet:w-80">
@@ -131,7 +129,7 @@ function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

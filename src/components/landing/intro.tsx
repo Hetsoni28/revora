@@ -177,28 +177,32 @@ export function Intro({ onReveal }: { onReveal?: () => void }) {
           transition={{ duration: 0.4 }}
         >
           {/* the filling line, dim and slowly drifting, like an opening shot */}
-          <motion.div aria-hidden className="absolute inset-0" initial={{ scale: 1.12 }} animate={{ scale: 1.02 }} transition={{ duration: 9, ease: 'linear' }}>
+          <div aria-hidden className="intro-drift absolute inset-0">
             {/* a plain background (98 KB WebP): as an <Image> it measured 0 px wide whenever the intro was hidden, which Next.js flags */}
             <div className="absolute inset-0 bg-[url('/images/photos/eye-drop-filling-line.webp')] bg-cover bg-[position:70%_50%] opacity-[0.32] saturate-[0.7]" />
-          </motion.div>
+          </div>
           <div aria-hidden className="absolute inset-0 bg-linear-to-b from-[#041A33]/85 via-[#041A33]/70 to-[#041A33]/95" />
           {/* a soft pool of light where the drop will fall */}
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[70%] bg-[radial-gradient(ellipse_42%_55%_at_50%_78%,rgba(148,182,229,0.22),transparent_70%)]" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_45%,rgba(2,10,22,0.75)_100%)]" />
 
           <div className="relative flex h-full flex-col items-center px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.75rem,env(safe-area-inset-top))]">
-            <motion.div className="od-copy flex flex-col items-center text-center" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: expoOut, delay: 0.15 }}>
-              <Image src="/images/site/logo-light.png" alt="Revora" width={875} height={226} priority className="h-8 w-auto tablet:h-10" />
+            {/* entrances are plain CSS (they play at first paint) on their own wrappers: the od-* elements belong to release() */}
+            <div className="rise" style={{ animationDelay: '0.1s' }}>
+            <div className="od-copy flex flex-col items-center text-center">
+              <Image src="/images/site/logo-light.png" alt="Revora" width={875} height={226} sizes="160px" loading="eager" className="h-8 w-auto tablet:h-10" />
               <p className="mt-[clamp(1rem,4.5vh,3.5rem)] font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55 tablet:text-[11px] tablet:tracking-[0.32em] [@media(max-height:700px)]:hidden">Ophthalmology · Manufacturing · Export</p>
               <h2 className="mt-4 max-w-3xl font-heading text-[clamp(2rem,5.4vw,4.1rem)] [@media(max-height:720px)]:text-[clamp(1.75rem,6.4vh,3rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
                 Healthcare, <span className="text-revora-cobalt-pale">beyond</span> the cure.
               </h2>
               <p className="mt-4 max-w-md font-sans text-[15px] leading-relaxed text-white/60 tablet:text-[16px] [@media(max-height:720px)]:hidden">Made with care in our WHO-GMP facility, for every eye we look after.</p>
-            </motion.div>
+            </div>
+            </div>
 
             {/* the bottle, held tip-down above the eye */}
             <div className="relative mt-auto flex w-full flex-1 flex-col items-center justify-end">
-              <motion.div className="od-bottle-wrap relative" initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: expoOut, delay: 0.45 }}>
+              <div className="intro-lower" style={{ animationDelay: '0.35s' }}>
+              <div className="od-bottle-wrap relative">
                 <motion.div animate={started ? { y: 0 } : { y: [0, -6, 0] }} transition={started ? { duration: 0.3 } : { duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: 1.6 }}>
                   <motion.button
                     type="button"
@@ -218,15 +222,11 @@ export function Intro({ onReveal }: { onReveal?: () => void }) {
                   style={{ scale: dropScale, opacity: dropOpacity }}
                   className="od-drop pointer-events-none absolute left-1/2 top-full -ml-1.75 block h-4.5 w-3.5 origin-top rounded-[50%_50%_50%_50%/38%_38%_62%_62%] bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#CFE3F8_30%,#7FB0E6_70%,#4B86C9_100%)] shadow-[0_0_12px_rgba(207,227,248,0.6)]"
                 />
-              </motion.div>
+              </div>
+              </div>
 
               {/* the eye: our iris, flat on the surface */}
-              <motion.div
-                className="relative mt-[clamp(2.25rem,9vh,6.5rem)] h-30 w-80 max-w-[88vw]"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.4, ease: expoOut, delay: 0.7 }}
-              >
+              <div className="rise relative mt-[clamp(2.25rem,9vh,6.5rem)] h-30 w-80 max-w-[88vw]" style={{ animationDelay: '0.5s' }}>
                 <svg viewBox="0 0 320 120" className="od-iris absolute inset-0 h-full w-full overflow-visible" aria-hidden>
                   {IRIS_DOTS.map((d, i) => (
                     <circle key={i} cx={d.cx} cy={d.cy} r={d.r} fill={d.fill} opacity={d.o} />
@@ -240,32 +240,29 @@ export function Intro({ onReveal }: { onReveal?: () => void }) {
                   />
                 ))}
                 <div ref={pupilRef} aria-hidden className="od-pupil absolute left-1/2 top-1/2 -ml-8.5 -mt-2.5 h-5 w-17 rounded-[50%] bg-[radial-gradient(ellipse_at_45%_35%,#2E73C2_0%,#0B4A8F_55%,#062B55_100%)] shadow-[0_0_30px_rgba(46,115,194,0.55)]" />
-              </motion.div>
+              </div>
 
-              <motion.p
-                className="od-hint mt-5 flex items-center gap-2.5 font-sans text-[13px] tracking-[0.04em] text-white/55"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 1.5 }}
-              >
+              <div className="rise mt-5" style={{ animationDelay: '1.1s' }}>
+              <p className="od-hint flex items-center gap-2.5 font-sans text-[13px] tracking-[0.04em] text-white/55">
                 <span className="relative flex h-2 w-2" aria-hidden>
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-revora-cobalt-pale opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-revora-cobalt-pale" />
                 </span>
                 Tap the bottle to begin
-              </motion.p>
+              </p>
+              </div>
             </div>
           </div>
 
           {/* print-proof details: crop marks and the small label lines of carton artwork */}
-          <motion.div aria-hidden className="od-copy pointer-events-none absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.9 }}>
+          <div aria-hidden className="od-copy pointer-events-none absolute inset-0">
             {(['left-4 top-4 border-l border-t', 'right-4 top-4 border-r border-t', 'bottom-4 left-4 border-b border-l', 'bottom-4 right-4 border-b border-r'] as const).map((pos) => (
               <span key={pos} className={`absolute size-4 border-white/25 tablet:size-5 ${pos}`} />
             ))}
             <p className="absolute left-10 top-6 hidden font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-white/35 tablet:block">Revora Healthcare Pvt. Ltd. — Ahmedabad</p>
             <p className="absolute bottom-6 left-10 hidden font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-white/35 tablet:block">No. 01 — One drop</p>
             <p className="absolute bottom-6 right-10 hidden font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-white/35 tablet:block">Est. 2026 · WHO-GMP manufacturing</p>
-          </motion.div>
+          </div>
 
           <button
             type="button"

@@ -30,6 +30,7 @@ export function ProductLogo({ product, className = 'aspect-[4/3]', link = true, 
         fill
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
+        fetchPriority="low"
         className="object-contain p-[12%] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
       />
     </span>
@@ -53,6 +54,7 @@ export function ProductLogoLink({ product, className = 'h-[150px] w-full tablet:
         fill
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
+        fetchPriority="low"
         className="object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.06]"
       />
     </Link>

@@ -47,7 +47,7 @@ export function MediaFrame({ src, alt, aspect = 'aspect-[4/3]', sizes = '(min-wi
             <FrameVideo video={video} poster={src} label={alt} reduce={!!reduce} />
           ) : (
             /* eager: these large photos are often the LCP element, depending on where the page is opened */
-            <Image src={src} alt={alt} fill sizes={sizes} loading="eager" className="object-cover" />
+            <Image src={src} alt={alt} fill sizes={sizes} loading="eager" fetchPriority="low" className="object-cover" />
           )}
         </motion.div>
         {caption && (

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { expoOut } from '@/lib/easings';
 import { useCatalogue } from '@/components/catalogue/catalogue-context';
 import { AnchorLink, Counter, Eyebrow, Magnetic, SplitWords } from '@/components/ui/primitives';
 import Link from 'next/link';
@@ -16,7 +15,7 @@ const factsFor = (brands: number, innovationCount: number) => [
   { value: innovationCount, suffix: '', label: 'Innovation products' },
 ];
 
-export function LandingHero({ startDelay = 0 }: { startDelay?: number }) {
+export function LandingHero() {
   const { products, innovation } = useCatalogue();
   const FACTS = factsFor(products.length, innovation.length);
   const ref = useRef<HTMLElement>(null);
@@ -30,8 +29,6 @@ export function LandingHero({ startDelay = 0 }: { startDelay?: number }) {
   const irisOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(v / 0.85, 1));
   const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-25%']);
   const copyOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(v / 0.7, 1));
-
-  const d = startDelay;
 
   // Scroll-linked parallax only on wide screens; on phones the iris sits
   // below the copy and should stay fully visible.
@@ -60,40 +57,31 @@ export function LandingHero({ startDelay = 0 }: { startDelay?: number }) {
             {/* the company name opens the H1 for search engines and screen readers; the logo shows it on screen */}
             <span className="sr-only">Revora Healthcare — </span>
             {/* the label is part of the H1, so search engines read what we do with the headline */}
-            <motion.span
-              className="mb-6 block leading-none"
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: d, ease: expoOut }}
-            >
+            <span className="rise mb-6 block leading-none">
               <Eyebrow>Pharmaceuticals · Manufacturing · Export</Eyebrow>
               <span className="sr-only">: </span>
-            </motion.span>
-            <SplitWords text="Healthcare," trigger="mount" delay={d + 0.1} />{' '}
+            </span>
+            <SplitWords text="Healthcare," trigger="mount" delay={0.1} />{' '}
             <br />
             <SplitWords
               text="beyond the cure."
               trigger="mount"
-              delay={d + 0.25}
+              delay={0.25}
               highlight={{ beyond: 'text-revora-cobalt', 'cure.': 'text-revora-crimson' }}
             />
           </h1>
 
-          <motion.p
-            className="mt-7 max-w-[34rem] font-sans text-[1.0625rem] leading-[1.7] text-revora-slate-light tablet:text-lg"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: d + 0.7, ease: expoOut }}
+          <p
+            className="rise mt-7 max-w-[34rem] font-sans text-[1.0625rem] leading-[1.7] text-revora-slate-light tablet:text-lg"
+            style={{ animationDelay: '0.4s' }}
           >
             We develop, manufacture and market trusted medicines across ophthalmology, orthopaedics, nutrition and thermal care, for doctors
             and partners in India and abroad.
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="mt-9 flex flex-wrap items-center gap-3"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: d + 0.85, ease: expoOut }}
+          <div
+            className="rise mt-9 flex flex-wrap items-center gap-3"
+            style={{ animationDelay: '0.55s' }}
           >
             <Magnetic>
               <AnchorLink
@@ -115,13 +103,11 @@ export function LandingHero({ startDelay = 0 }: { startDelay?: number }) {
                 Manufacture with us
               </span>
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.dl
-            className="mt-14 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-6 border-t border-revora-cobalt/10 pt-7 sm:grid-cols-4"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: d + 1.05 }}
+          <dl
+            className="rise mt-14 grid max-w-2xl grid-cols-2 gap-x-4 gap-y-6 border-t border-revora-cobalt/10 pt-7 sm:grid-cols-4"
+            style={{ animationDelay: '0.7s' }}
           >
             {FACTS.map((f) => (
               <div key={f.label}>
@@ -135,7 +121,7 @@ export function LandingHero({ startDelay = 0 }: { startDelay?: number }) {
                 </p>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </motion.div>
 
         <motion.div

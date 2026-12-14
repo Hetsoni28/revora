@@ -39,7 +39,6 @@ export function SplitWords({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-10% 0px' });
   const reduce = useReducedMotion();
-  const play = trigger === 'mount' || inView;
   const words = text.split(' ');
 
   return (
@@ -52,17 +51,24 @@ export function SplitWords({
           // last letter or punctuation, and the bottom fits descenders (g, p, y, j) in both heading fonts
           className="inline-block overflow-hidden align-bottom -mx-[0.06em] mb-[-0.25em] px-[0.06em] pb-[0.25em]"
         >
-          <motion.span
-            data-reveal
-            className={`inline-block will-change-transform ${wordClassName ?? ''} ${highlight[w] ?? ''}`}
-            // starts fully below the (taller) box, so no part of the word shows before it rises
-            initial={reduce ? false : { y: '135%', rotate: 4 }}
-            // reduced motion is only known after hydration, so words may already sit hidden: show them at once
-            animate={play || reduce ? { y: '0%', rotate: 0 } : undefined}
-            transition={reduce ? { duration: 0 } : { duration: 1, ease: expoOut, delay: delay + i * stagger }}
-          >
-            {w}
-          </motion.span>
+          {trigger === 'mount' ? (
+            // top of the page: plain CSS, so the headline doesn't wait for scripts
+            <span className={`rise-word inline-block ${wordClassName ?? ''} ${highlight[w] ?? ''}`} style={{ animationDelay: `${(delay + i * stagger).toFixed(2)}s` }}>
+              {w}
+            </span>
+          ) : (
+            <motion.span
+              data-reveal
+              className={`inline-block will-change-transform ${wordClassName ?? ''} ${highlight[w] ?? ''}`}
+              // starts fully below the (taller) box, so no part of the word shows before it rises
+              initial={reduce ? false : { y: '135%', rotate: 4 }}
+              // reduced motion is only known after hydration, so words may already sit hidden: show them at once
+              animate={inView || reduce ? { y: '0%', rotate: 0 } : undefined}
+              transition={reduce ? { duration: 0 } : { duration: 1, ease: expoOut, delay: delay + i * stagger }}
+            >
+              {w}
+            </motion.span>
+          )}
           {i < words.length - 1 && ' '}
         </span>
       ))}
@@ -96,6 +102,18 @@ export function FadeUp({
     >
       {children}
     </motion.div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HeroRise — the same entrance for content at the top of a page. Plain
+   CSS: it plays at first paint instead of waiting for scripts.
+   ───────────────────────────────────────────────────────────── */
+export function HeroRise({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
+  return (
+    <div className={`rise ${className ?? ''}`} style={{ animationDelay: `${delay}s` }}>
+      {children}
+    </div>
   );
 }
 

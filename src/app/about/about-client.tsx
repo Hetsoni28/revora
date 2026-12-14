@@ -146,7 +146,7 @@ export function AboutClient() {
                     src="/images/leadership/founder.webp"
                     alt={`${SITE.founder.name}, ${SITE.founder.title} of Revora Healthcare`}
                     fill
-                    loading="eager"
+                    loading="eager" fetchPriority="low"
                     sizes="(min-width: 1024px) 40vw, 85vw"
                     className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />

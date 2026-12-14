@@ -13,59 +13,40 @@ export function PromoBanner({ product: p }: { product: InnovationProduct }) {
   const reduce = useReducedMotion();
   return (
     <section className="px-3 pt-28 tablet:px-6 tablet:pt-36 desktop:pt-44">
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: expoOut }}
+      {/* entrances are plain CSS (see .rise), so the banner doesn't wait for scripts */}
+      <div
         className="relative isolate mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-revora-cobalt-deep text-white tablet:rounded-[36px]"
       >
         {/* backdrop photo with slow zoom */}
-        <motion.div
-          className="absolute inset-0 -z-20"
-          initial={reduce ? false : { scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.4, ease: expoOut }}
-        >
+        <div className="settle absolute inset-0 -z-20">
           <Image src="/images/innovation/himalaya-trek.webp" alt="" fill loading="eager" sizes="100vw" className="object-cover" />
-        </motion.div>
+        </div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-revora-cobalt-deep via-revora-cobalt-deep/85 to-revora-cobalt-deep/20" />
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 px-6 py-12 tablet:px-12 tablet:py-16 tablet-lg:grid-cols-[1.05fr_0.95fr] desktop:px-16 desktop:py-20">
           <div>
             <h1 className="font-heading text-[clamp(2.6rem,6vw,5.2rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
-              <motion.span
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2, ease: expoOut }}
-                className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-sans text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-revora-cobalt-pale backdrop-blur"
+              <span
+                className="rise mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 font-sans text-[11px] font-semibold uppercase leading-none tracking-[0.18em] text-revora-cobalt-pale backdrop-blur"
               >
                 Revora innovation products
-              </motion.span>
+              </span>
               <span className="sr-only">: </span>
-              <motion.span
-                initial={reduce ? false : { opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.3, ease: expoOut }}
-                className="block"
-              >
+              <span className="rise block" style={{ animationDelay: '0.1s' }}>
                 Warmth that{' '}
                 <br />
                 <span className="text-[#FF7A2F]">lasts.</span>
-              </motion.span>
+              </span>
             </h1>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: expoOut }}
-              className="mt-5 max-w-md font-sans text-[17px] leading-[1.7] text-white/75"
+            <p
+              style={{ animationDelay: '0.25s' }}
+              className="rise mt-5 max-w-md font-sans text-[17px] leading-[1.7] text-white/75"
             >
               Revora {p.name} {p.accent} — a self-heating pad for extreme cold.
-            </motion.p>
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.55, ease: expoOut }}
-              className="mt-7 flex flex-wrap gap-2.5"
+            </p>
+            <div
+              style={{ animationDelay: '0.35s' }}
+              className="rise mt-7 flex flex-wrap gap-2.5"
             >
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-sans text-[13.5px] font-semibold backdrop-blur">
                 <Thermometer className="h-4 w-4 text-[#FF7A2F]" /> {p.features[0]?.value}
@@ -73,25 +54,18 @@ export function PromoBanner({ product: p }: { product: InnovationProduct }) {
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-sans text-[13.5px] font-semibold backdrop-blur">
                 <Clock className="h-4 w-4 text-[#FF7A2F]" /> Up to {p.features[1]?.value}
               </span>
-            </motion.div>
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.65, ease: expoOut }}
-              className="mt-9 flex flex-wrap gap-3"
+            </div>
+            <div
+              style={{ animationDelay: '0.45s' }}
+              className="rise mt-9 flex flex-wrap gap-3"
             >
               <Button href={`/innovation/${p.id}`} variant="light" arrow="up-right" magnetic>Explore {p.name} {p.accent}</Button>
               <Button href="/channel-partner" variant="outline-light">Become a distributor</Button>
-            </motion.div>
+            </div>
           </div>
 
           {/* product, floating */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, x: 40, rotate: 4 }}
-            animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{ duration: 1.2, delay: 0.35, ease: expoOut }}
-            className="relative mx-auto w-full max-w-[560px]"
-          >
+          <div className="rise relative mx-auto w-full max-w-[560px]" style={{ animationDelay: '0.2s' }}>
             <motion.div
               animate={reduce ? undefined : { y: [0, -10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
@@ -102,9 +76,9 @@ export function PromoBanner({ product: p }: { product: InnovationProduct }) {
             <span className="absolute -bottom-4 -left-2 rotate-[-4deg] rounded-2xl bg-[#C2410C] px-4 py-2.5 font-heading text-[14px] font-extrabold text-white shadow-lg tablet:-left-6">
               {p.highlight}
             </span>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -303,11 +303,106 @@ html[data-intro-seen] .intro-curtain {
 html:not([data-hydrated]) [data-reveal] {
   animation: revora-reveal 0.4s ease 1.2s forwards;
 }
+/* ...but never hide again what the visitor was already reading (marked by HydrationMark). */
+[data-reveal][data-shown] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
 @keyframes revora-reveal {
   to {
     opacity: 1;
     transform: none;
     clip-path: none;
+  }
+}
+
+/* Entrances at the top of a page. Plain CSS, so they play as soon as the page is painted instead of
+   waiting for JavaScript. "backwards" only: once finished, the element is back to its own styles.
+   Delay each one with style={{ animationDelay }} (see HeroRise and SplitWords). */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+/* a headline word rising out of its own masked line */
+.rise-word {
+  animation: rise-word 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes rise-word {
+  from {
+    transform: translateY(135%) rotate(4deg);
+  }
+}
+/* a photo settling into its frame */
+.settle {
+  animation: settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.15);
+  }
+}
+/* the iris on the homepage: rings of dots open and then turn slowly, the eye pops in */
+.iris-ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation:
+    iris-open 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+    iris-turn linear infinite;
+}
+.iris-eye {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: iris-pop 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards;
+}
+@keyframes iris-open {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+@keyframes iris-turn {
+  to {
+    rotate: var(--turn, 360deg);
+  }
+}
+@keyframes iris-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+/* the welcome intro: the filling line drifts, the bottle is lowered into view */
+.intro-drift {
+  transform: scale(1.02);
+  animation: intro-drift 9s linear backwards;
+}
+@keyframes intro-drift {
+  from {
+    transform: scale(1.12);
+  }
+}
+.intro-lower {
+  animation: intro-lower 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes intro-lower {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-word,
+  .settle,
+  .iris-ring,
+  .iris-eye {
+    animation: none;
   }
 }
 

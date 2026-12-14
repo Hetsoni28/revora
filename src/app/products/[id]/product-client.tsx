@@ -436,7 +436,7 @@ function ZoomStage({ product, reduce }: { product: Product; reduce: boolean }) {
           src={product.image}
           alt={`${product.name} (${product.genericName}) — ${product.volume} pack`}
           fill
-          loading="eager"
+          loading="eager" fetchPriority="high"
           draggable={false}
           sizes="(max-width: 1023px) min(100vw, 560px), 50vw"
           className="object-cover"

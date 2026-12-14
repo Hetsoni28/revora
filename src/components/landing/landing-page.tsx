@@ -19,18 +19,17 @@ import { ContactBand } from './contact-band';
  * Portfolio (pinned horizontal rail) → Business areas → Plant → Leadership (Founder) → Contact → Footer.
  */
 export function LandingPage() {
-  // On a first visit the hero waits behind the intro, then plays its entrance as the drop's ripple
-  // opens onto it (a fresh key replays it). Only animation timing depends on this, never markup,
-  // so hydration is safe.
-  const [hero, setHero] = useState(() => ({ key: 0, delay: introSeen() ? 0.1 : 3600 }));
+  // On a first visit the hero sits behind the intro and replays its entrance (a fresh key) as the
+  // drop's ripple opens onto it. Returning visitors see it play once, at first paint.
+  const [hero, setHero] = useState(() => ({ key: 0, replay: !introSeen() }));
 
   return (
     <>
       {/* replay the hero only if it was waiting for the intro (returning visitors already saw it play) */}
-      <Intro onReveal={() => setHero((h) => (h.delay > 100 ? { key: h.key + 1, delay: 0 } : h))} />
+      <Intro onReveal={() => setHero((h) => (h.replay ? { key: h.key + 1, replay: false } : h))} />
       <Navbar />
       <main id="main" tabIndex={-1} className="flex flex-col overflow-x-clip">
-        <LandingHero key={hero.key} startDelay={hero.delay} />
+        <LandingHero key={hero.key} />
         <BrandMarquee />
         <Manifesto />
         <Pillars />
