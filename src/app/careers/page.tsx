@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
+import { CAREERS_FAQS } from '@/lib/faqs';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { CareersClient } from './careers-client';
@@ -22,6 +24,7 @@ export default function CareersPage() {
       <main id="main" tabIndex={-1} className="flex-1">
         <JsonLd data={breadcrumbs} />
         <CareersClient />
+        <FaqSection items={CAREERS_FAQS} aside="Before you send your CV." white={false} />
       </main>
       <Footer />
     </div>

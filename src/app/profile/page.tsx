@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { breadcrumbLd, pageMetadata, productListLd } from '@/lib/seo';
 import { getCatalogue } from '@/lib/sanity';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
+import { profileFaqs } from '@/lib/faqs';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ProfileClient } from './profile-client';
@@ -17,13 +19,14 @@ export const metadata: Metadata = pageMetadata({
 const breadcrumbs = breadcrumbLd([['Home', '/'], ['About Us', '/about'], ['Profile', '/profile']]);
 
 export default async function ProfilePage() {
-  const { products } = await getCatalogue();
+  const catalogue = await getCatalogue();
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F9FC]">
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-1">
-        <JsonLd data={[breadcrumbs, productListLd('Revora Healthcare product portfolio', products.map((p) => ({ name: p.name, path: `/products/${p.id}` })))]} />
+        <JsonLd data={[breadcrumbs, productListLd('Revora Healthcare product portfolio', catalogue.products.map((p) => ({ name: p.name, path: `/products/${p.id}` })))]} />
         <ProfileClient />
+        <FaqSection items={profileFaqs(catalogue)} aside="The business, the portfolio and the paperwork." />
       </main>
       <Footer />
     </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
+import { DOMESTIC_FAQS } from '@/lib/faqs';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { DOMESTIC_NETWORK } from '@/lib/network';
@@ -23,6 +25,7 @@ export default function DomesticNetworkPage() {
       <main id="main" tabIndex={-1} className="flex-1">
         <JsonLd data={breadcrumbs} />
         <DomesticClient />
+        <FaqSection items={DOMESTIC_FAQS} aside="For doctors, hospitals, pharmacies and institutions." />
       </main>
       <Footer />
     </div>

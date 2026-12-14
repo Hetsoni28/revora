@@ -3,13 +3,16 @@ import type { Metadata } from 'next';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { JsonLd } from '@/components/seo/json-ld';
+import type { InnovationProduct } from '@/lib/innovation-products';
 import { getCatalogue } from '@/lib/sanity';
+import { innovationFaqs, type Faq } from '@/lib/faqs';
 import { breadcrumbLd, faqLd, innovationLd, innovationMetadata, innovationName } from '@/lib/seo';
 import { InnovationProductClient } from './innovation-product-client';
 
 async function findInnovationProduct(slug: string) {
   const { innovation } = await getCatalogue();
-  return innovation.find((p) => p.id === slug) ?? null;
+  const product = innovation.find((p) => p.id === slug);
+  return product ? { product, faqs: innovationFaqs(product, innovation) } : null;
 }
 
 // The page waits for its product (cached catalogue) before rendering, on purpose: that puts the real content in
@@ -24,13 +27,13 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const product = await findInnovationProduct((await params).slug);
-  if (!product) return { title: 'Product not found', robots: { index: false } };
-  return innovationMetadata(product);
+  const found = await findInnovationProduct((await params).slug);
+  if (!found) return { title: 'Product not found', robots: { index: false } };
+  return innovationMetadata(found.product);
 }
 
 /** Page body plus its structured data (product, breadcrumb trail, FAQs). */
-function ProductDetails({ product }: { product: NonNullable<Awaited<ReturnType<typeof findInnovationProduct>>> }) {
+function ProductDetails({ product, faqs }: { product: InnovationProduct; faqs: Faq[] }) {
   const name = innovationName(product);
   return (
     <>
@@ -38,10 +41,10 @@ function ProductDetails({ product }: { product: NonNullable<Awaited<ReturnType<t
         data={[
           innovationLd(product),
           breadcrumbLd([['Home', '/'], ['Innovation', '/innovation'], [name, `/innovation/${product.id}`]]),
-          ...(product.faqs.length ? [faqLd(product.faqs)] : []),
+          faqLd(faqs),
         ]}
       />
-      <InnovationProductClient product={product} />
+      <InnovationProductClient product={product} faqs={faqs} />
     </>
   );
 }
@@ -49,13 +52,13 @@ function ProductDetails({ product }: { product: NonNullable<Awaited<ReturnType<t
 // The catalogue is cached, so the product is in the prerendered HTML straight away (no "Loading" fallback),
 // and an unknown slug answers with a real 404.
 export default async function InnovationProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const product = await findInnovationProduct((await params).slug);
-  if (!product) notFound();
+  const found = await findInnovationProduct((await params).slug);
+  if (!found) notFound();
   return (
     <div className="flex min-h-screen flex-col bg-[#F6F9FC]">
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-1">
-        <ProductDetails product={product} />
+        <ProductDetails {...found} />
       </main>
       <Footer />
     </div>
