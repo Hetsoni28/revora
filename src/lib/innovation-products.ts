@@ -64,4 +64,6 @@ export interface InnovationProduct {
   highlight?: string;
   faqs: { q: string; a: string }[];
   seo?: SeoFields;
+  /** Last edited in Studio (ISO date), for the sitemap. */
+  updatedAt?: string;
 }

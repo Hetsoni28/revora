@@ -55,6 +55,7 @@ interface SanitySeo {
 
 interface SanityProduct {
   id: string;
+  updatedAt?: string;
   brandColor?: string;
   nameColors?: { text?: string; color?: string }[];
   distributed?: boolean;
@@ -78,6 +79,7 @@ interface SanityProduct {
 
 interface SanityInnovationProduct {
   id: string;
+  updatedAt?: string;
   seo?: SanitySeo;
   category: InnovationProduct['category'];
   name: string;
@@ -100,12 +102,12 @@ const CATALOGUE_QUERY = `{
     "slug": slug.current, title, shortName, division, subtitle, description, clinicalRationale, badge, color, subTherapies
   },
   "products": *[_type == "product" && defined(id.current) && defined(category->slug.current) && defined(image.asset)] | order(category->order asc, order asc, name asc) {
-    "id": id.current, name, genericName, "categorySlug": category->slug.current,
+    "id": id.current, "updatedAt": _updatedAt, name, genericName, "categorySlug": category->slug.current,
     badge, volume, image, logo, brandColor, nameColors[] { text, color }, summary, composition, indications, dosage, storage, schedule, seo, distributed, fssaiLicence,
     "pi": prescribingInfo { "url": asset->url, "size": asset->size, updated }
   },
   "innovation": *[_type == "innovationProduct" && defined(slug.current) && defined(category) && defined(image.asset)] | order(order asc, name asc) {
-    "id": slug.current, category, name, accent, tagline, description,
+    "id": slug.current, "updatedAt": _updatedAt, category, name, accent, tagline, description,
     image { asset, hotspot, crop, alt },
     square, pack, badge, includes,
     features[] { icon, label, value },
@@ -204,6 +206,7 @@ function adaptProduct(p: SanityProduct, categories: TherapyCategory[]): Product 
     fssaiLicence: p.fssaiLicence?.trim() || undefined,
     prescribingInfo: p.pi?.url ? { url: p.pi.url, size: p.pi.size, updated: p.pi.updated } : undefined,
     seo: adaptSeo(p.seo),
+    updatedAt: p.updatedAt,
   };
 }
 
@@ -226,6 +229,7 @@ function adaptInnovationProduct(p: SanityInnovationProduct): InnovationProduct {
     highlight: p.highlight || undefined,
     faqs: p.faqs ?? [],
     seo: adaptSeo(p.seo),
+    updatedAt: p.updatedAt,
   };
 }
 

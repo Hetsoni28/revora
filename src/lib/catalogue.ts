@@ -37,6 +37,8 @@ export interface Product {
   /** Prescribing information leaflet uploaded in Sanity. */
   prescribingInfo?: { url: string; size?: number; updated?: string };
   seo?: SeoFields;
+  /** Last edited in Studio (ISO date), for the sitemap. */
+  updatedAt?: string;
 }
 
 export type Division = 'ophthalmology' | 'orthopaedics';
