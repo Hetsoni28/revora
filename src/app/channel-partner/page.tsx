@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { PARTNER_FAQS } from '@/lib/faqs';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ChannelPartnerClient } from './channel-partner-client';
@@ -22,6 +24,7 @@ export default function ChannelPartnerPage() {
       <main id="main" tabIndex={-1} className="flex-1">
         <JsonLd data={breadcrumbs} />
         <ChannelPartnerClient />
+        <FaqSection items={PARTNER_FAQS} aside="Who can apply, where we work and how it starts." />
       </main>
       <Footer />
     </div>

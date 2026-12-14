@@ -17,10 +17,13 @@ import { ProductLogo, ProductLogoLink } from '@/components/offerings/product-log
 import { BrandName } from '@/components/offerings/brand-name';
 import { LazyFormularyModal as FormularyModal } from '@/components/offerings/lazy-formulary-modal';
 import { HcpGate } from '@/components/offerings/hcp-gate';
+import { FaqList } from '@/components/ui/faq-list';
+import type { Faq } from '@/lib/faqs';
 
 interface ProductClientProps {
   product: Product;
   category: TherapyCategory;
+  faqs: Faq[];
 }
 
 /** "Moxifloxacin Hydrochloride IP eq. to Moxifloxacin 0.5% w/v" → name / equivalence / strength. */
@@ -45,7 +48,7 @@ function piMeta({ size, updated }: { size?: number; updated?: string }) {
 /** Dose, frequency and duration inside the dosage text, so they stand out. */
 const DOSE_RE = /(\d+(?:\s(?:to|or)\s\d+)?\s(?:drops?|tablets?)|\d+(?:\sto\s\d+)?\stimes daily|for (?:up to )?\d+ days|as needed)/gi;
 
-export function ProductClient({ product, category }: ProductClientProps) {
+export function ProductClient({ product, category, faqs }: ProductClientProps) {
   const reduce = useReducedMotion();
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -222,6 +225,19 @@ export function ProductClient({ product, category }: ProductClientProps) {
           </div>
         </div>
       </section>
+
+      {/* ── questions and answers ── */}
+      {faqs.length > 0 && (
+        <section id="faq" className="scroll-mt-28 px-5 pt-14 tablet:px-8 tablet:pt-20">
+          <div className="mx-auto grid max-w-330 grid-cols-[minmax(0,1fr)] gap-8 tablet-lg:grid-cols-[0.8fr_1.2fr] tablet-lg:gap-16">
+            <div>
+              <Eyebrow>FAQs</Eyebrow>
+              <h2 className="mt-5 font-heading text-[clamp(1.8rem,3.4vw,2.7rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-revora-slate">Questions about {product.name}</h2>
+            </div>
+            <FaqList items={faqs} />
+          </div>
+        </section>
+      )}
 
       {/* ── more products ── */}
       <section className="px-5 py-14 tablet:px-8 tablet:py-20">

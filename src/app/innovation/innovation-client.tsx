@@ -3,18 +3,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { onTabListKeyDown } from '@/lib/a11y';
-import { Sparkles } from 'lucide-react';
+import { MessageCircleQuestion, Sparkles } from 'lucide-react';
 import { useCatalogue } from '@/components/catalogue/catalogue-context';
 import { FadeUp } from '@/components/ui/primitives';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/states';
 import { ProductShowcase } from '@/components/innovation/innovation-products';
-import { FaqList, InnovationProductCard, NeedTiles, PromoBanner } from '@/components/innovation/innovation-blocks';
+import { InnovationProductCard, NeedTiles, PromoBanner } from '@/components/innovation/innovation-blocks';
+import { FaqList } from '@/components/ui/faq-list';
 
 
 const NEEDS = [
-  { label: 'Defence personnel', image: '/images/innovation/defence-winter.webp', alt: 'Two soldiers in winter gear in a snowy forest, faces blurred', href: '/innovation/hypothermia-kit' },
+  { label: 'Defence personnel', image: '/images/innovation/defence-gear.webp', alt: 'Two soldiers in camouflage vests and winter uniforms standing in the snow', href: '/innovation/hypothermia-kit' },
   { label: 'Trekking & outdoors', image: '/images/innovation/outdoor-trek.webp', alt: 'Trekkers climbing a snowy Himalayan trail', href: '/innovation/sleeping-bag-warmer' },
   { label: 'Industrial workforce', image: '/images/innovation/industrial-snow.webp', alt: 'Workers in safety vests clearing snow', href: '/innovation/cooling-vest' },
   { label: 'Everyday comfort', image: '/images/innovation/warm-hands.webp', alt: 'Mittened hands holding a warm cup in the snow', href: '/innovation/quiqool-cool-pack' },
@@ -126,7 +127,11 @@ export function InnovationClient() {
               })}
             </div>
             <div id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${faqProduct.id}`}>
-              <FaqList key={faqProduct.id} items={faqProduct.faqs} />
+              {faqProduct.faqs.length ? (
+                <FaqList key={faqProduct.id} items={faqProduct.faqs} />
+              ) : (
+                <EmptyState icon={MessageCircleQuestion} title="No questions yet" text="Ask us anything about this product." action={<Button href="mailto:info@revorahealthcare.com" variant="outline">Email us</Button>} />
+              )}
             </div>
           </FadeUp>
         </div>

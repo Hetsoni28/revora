@@ -198,11 +198,10 @@ export const organizationLd = {
       telephone: SITE.phone.label,
       email: SITE.email,
       areaServed: 'IN',
-      availableLanguage: ['English', 'Hindi', 'Gujarati'],
     },
   ],
   foundingDate: SITE.foundingDate,
-  founder: { '@type': 'Person', name: SITE.founder.name, jobTitle: SITE.founder.title },
+  founder: { '@type': 'Person', '@id': `${SITE_URL}/about#founder`, name: SITE.founder.name, jobTitle: SITE.founder.title, worksFor: { '@id': `${SITE_URL}/#organization` } },
   address: { '@type': 'PostalAddress', ...SITE.address },
   // the office as a place on the map (the Google Maps business listing)
   location: {
@@ -214,11 +213,8 @@ export const organizationLd = {
   },
   // the official profiles that belong to this company
   sameAs: [...Object.values(SITE.social).filter(Boolean), SITE.map.url],
-  areaServed: [
-    { '@type': 'Country', name: 'India' },
-    { '@type': 'Place', name: 'Asia' },
-    { '@type': 'Place', name: 'Africa' },
-  ],
+  // India only: the export markets in lib/network.ts are targets, with no registrations or supply yet
+  areaServed: { '@type': 'Country', name: 'India' },
   knowsAbout: [
     'Pharmaceuticals',
     'Ophthalmic pharmaceuticals',
@@ -274,7 +270,8 @@ export function productLd(product: Product, category: TherapyCategory | undefine
           nonProprietaryName: product.genericName,
           activeIngredient: actives,
           administrationRoute: 'Ophthalmic',
-          prescriptionStatus: /schedule/i.test(product.schedule) ? 'https://schema.org/PrescriptionOnly' : 'https://schema.org/OTC',
+          // only stated for Schedule H medicines; the lubricants' legal status isn't in the product data
+          ...(/schedule h/i.test(product.schedule) && { prescriptionStatus: 'https://schema.org/PrescriptionOnly' }),
           ...(category && { drugClass: { '@type': 'DrugClass', name: category.shortName } }),
         }),
     manufacturer: { '@id': `${SITE_URL}/#organization` },
@@ -297,6 +294,43 @@ export function innovationLd(p: InnovationProduct) {
     ...(p.features.length && {
       additionalProperty: p.features.map((f) => ({ '@type': 'PropertyValue', name: f.label, value: f.value })),
     }),
+  };
+}
+
+/** What a page is (AboutPage, ContactPage…) and that it is about this company. */
+export function pageLd(type: 'AboutPage' | 'ContactPage', name: string, path: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${abs(path)}#webpage`,
+    url: abs(path),
+    name,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+  };
+}
+
+/** Contract manufacturing, as a service this company offers. */
+export const manufacturingLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${SITE_URL}/manufacturing#service`,
+  name: 'Third-party pharmaceutical manufacturing (CDMO)',
+  serviceType: 'Contract pharmaceutical manufacturing',
+  url: `${SITE_URL}/manufacturing`,
+  description: 'Third-party and contract manufacturing of eye drops, ophthalmic ointments, nasal sprays, tablets and capsules at a WHO-GMP certified facility, with in-house quality control.',
+  provider: { '@id': `${SITE_URL}/#organization` },
+};
+
+/** A list of product pages, in the order shown. */
+export function productListLd(name: string, items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(p.path) })),
   };
 }
 

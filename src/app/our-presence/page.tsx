@@ -6,7 +6,7 @@ import { Footer } from '@/components/layout/footer';
 import { PresenceClient } from './presence-client';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Our Presence — Ahmedabad HQ & Manufacturing',
+  title: 'Our Presence — Ahmedabad & Paonta Sahib',
   description:
     'Revora Healthcare runs from its Ahmedabad headquarters, manufactures at a WHO-GMP facility in Paonta Sahib (H.P.) and works with partners in India and abroad.',
   path: '/our-presence',

@@ -6,14 +6,17 @@ import type { Product, TherapyCategory } from '@/lib/catalogue';
 import { getCatalogue } from '@/lib/sanity';
 import { ProductClient } from './product-client';
 import { JsonLd } from '@/components/seo/json-ld';
-import { breadcrumbLd, productLd, productMetadata } from '@/lib/seo';
+import { breadcrumbLd, faqLd, productLd, productMetadata } from '@/lib/seo';
+import { productFaqs, type Faq } from '@/lib/faqs';
 
-/** The product and its therapy area from Sanity, or nothing if either is missing. */
+/** The product, its therapy area and its questions and answers, or nothing if either is missing in Sanity. */
 async function findProduct(id: string) {
   const { products, categories } = await getCatalogue();
   const product = products.find((p) => p.id === id);
   const category = product && categories.find((c) => c.slug === product.categorySlug);
-  return product && category ? { product, category } : null;
+  if (!product || !category) return null;
+  const faqs = productFaqs(product, products.filter((p) => p.categorySlug === product.categorySlug));
+  return { product, category, faqs };
 }
 
 // The page waits for its product (cached catalogue) before rendering, on purpose: that puts the real content in
@@ -37,8 +40,8 @@ export async function generateMetadata({
   return productMetadata(found.product, found.category);
 }
 
-/** Product page body plus its structured data (medicine + breadcrumb trail). */
-function ProductWithSchema({ product, category }: { product: Product; category: TherapyCategory }) {
+/** Product page body plus its structured data (medicine, breadcrumb trail, questions and answers). */
+function ProductWithSchema({ product, category, faqs }: { product: Product; category: TherapyCategory; faqs: Faq[] }) {
   return (
     <>
       <JsonLd
@@ -49,9 +52,10 @@ function ProductWithSchema({ product, category }: { product: Product; category: 
             ['Portfolio', '/profile'],
             [product.name, `/products/${product.id}`],
           ]),
+          ...(faqs.length ? [faqLd(faqs)] : []),
         ]}
       />
-      <ProductClient product={product} category={category} />
+      <ProductClient product={product} category={category} faqs={faqs} />
     </>
   );
 }
@@ -69,7 +73,7 @@ export default async function ProductPage({
     <div className="min-h-screen flex flex-col bg-[#F6F9FC]">
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-1">
-        <ProductWithSchema product={found.product} category={found.category} />
+        <ProductWithSchema {...found} />
       </main>
       <Footer />
     </div>

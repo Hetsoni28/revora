@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { EXPORT_FAQS } from '@/lib/faqs';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { GlobalClient } from './global-client';
@@ -22,6 +24,7 @@ export default function GlobalNetworkPage() {
       <main id="main" tabIndex={-1} className="flex-1">
         <JsonLd data={breadcrumbs} />
         <GlobalClient />
+        <FaqSection items={EXPORT_FAQS} aside="For importers and distributors outside India." white={false} />
       </main>
       <Footer />
     </div>

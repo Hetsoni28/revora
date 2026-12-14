@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { QUALITY_FAQS } from '@/lib/faqs';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { CertificationsClient } from './certifications-client';
@@ -22,6 +24,7 @@ export default function CertificationsPage() {
       <main id="main" tabIndex={-1} className="flex-1">
         <JsonLd data={breadcrumbs} />
         <CertificationsClient />
+        <FaqSection items={QUALITY_FAQS} aside="What the certificate means and how batches are released." />
       </main>
       <Footer />
     </div>

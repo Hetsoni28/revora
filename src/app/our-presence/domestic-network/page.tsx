@@ -6,12 +6,10 @@ import { Footer } from '@/components/layout/footer';
 import { DOMESTIC_NETWORK } from '@/lib/network';
 import { DomesticClient } from './domestic-client';
 
-const states = DOMESTIC_NETWORK.map((s) => s.name);
-
 export const metadata: Metadata = pageMetadata({
   title: 'Domestic Network — Launch States in India',
-  // the states come from lib/network.ts, so the description stays in step with the map
-  description: `Revora Healthcare serves doctors, hospitals, pharmacies, distributors and institutions in ${states.slice(0, -1).join(', ')} and ${states.at(-1)}.`,
+  // the number of states comes from lib/network.ts, so it stays in step with the map (the names are on the page)
+  description: `Revora Healthcare’s network of doctors, hospitals, pharmacies and distributors covers ${DOMESTIC_NETWORK.length} states in India, run from Ahmedabad, Gujarat.`,
   path: '/our-presence/domestic-network',
   keywords: ['eye drops supplier India', 'ophthalmic products for hospitals', 'eye care distributor India'],
 });

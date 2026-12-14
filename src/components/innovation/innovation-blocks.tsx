@@ -1,14 +1,12 @@
 'use client';
 
-import { useState, useId } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Clock, MessageCircleQuestion, Plus, Thermometer } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Clock, Thermometer } from 'lucide-react';
 import { expoOut } from '@/lib/easings';
 import type { InnovationProduct } from '@/lib/innovation-products';
 import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/states';
 
 /* ── Promo banner (hero) ──────────────────────────────────── */
 export function PromoBanner({ product: p }: { product: InnovationProduct }) {
@@ -191,58 +189,3 @@ export function InnovationProductCard({ product: p, index = 0, as: Heading = 'h3
   );
 }
 
-/* ── FAQ accordion ────────────────────────────────────────── */
-export function FaqList({ items }: { items: { q: string; a: string }[] }) {
-  const [open, setOpen] = useState<number | null>(0);
-  const uid = useId();
-  if (!items.length) {
-    return (
-      <EmptyState
-        icon={MessageCircleQuestion}
-        title="No questions yet"
-        text="Ask us anything about this product."
-        action={<Button href="mailto:info@revorahealthcare.com" variant="outline">Email us</Button>}
-      />
-    );
-  }
-  return (
-    <ul className="divide-y divide-revora-cobalt/10 rounded-[24px] border border-revora-cobalt/10 bg-white">
-      {items.map((f, i) => {
-        const on = open === i;
-        return (
-          <li key={f.q}>
-            <button
-              type="button"
-              id={`${uid}-q${i}`}
-              onClick={() => setOpen(on ? null : i)}
-              aria-expanded={on}
-              aria-controls={`${uid}-a${i}`}
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left tablet:px-8"
-            >
-              <span className="font-heading text-[1.05rem] font-bold text-revora-slate tablet:text-[1.15rem]">{f.q}</span>
-              <span aria-hidden className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-500 ${on ? 'rotate-45 bg-revora-cobalt text-white' : 'bg-revora-sky text-revora-cobalt'}`}>
-                <Plus className="h-4 w-4" />
-              </span>
-            </button>
-            <AnimatePresence initial={false}>
-              {on && (
-                <motion.div
-                  id={`${uid}-a${i}`}
-                  role="region"
-                  aria-labelledby={`${uid}-q${i}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: expoOut }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-6 pb-6 font-sans text-[15.5px] leading-[1.7] text-revora-slate-light tablet:px-8">{f.a}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}

@@ -7,7 +7,8 @@ import { FadeUp } from '@/components/ui/primitives';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 import { ProductShowcase } from '@/components/innovation/innovation-products';
-import { FaqList, InnovationProductCard } from '@/components/innovation/innovation-blocks';
+import { InnovationProductCard } from '@/components/innovation/innovation-blocks';
+import { FaqList } from '@/components/ui/faq-list';
 
 /** One innovation product: the full feature block, its FAQs, and more from the same range. */
 export function InnovationProductClient({ product }: { product: InnovationProduct }) {

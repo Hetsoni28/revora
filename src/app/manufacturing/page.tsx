@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { breadcrumbLd, pageMetadata } from '@/lib/seo';
+import { breadcrumbLd, manufacturingLd, pageMetadata } from '@/lib/seo';
+import { MANUFACTURING_FAQS } from '@/lib/faqs';
 import { JsonLd } from '@/components/seo/json-ld';
+import { FaqSection } from '@/components/ui/faq-section';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ManufacturingClient } from './manufacturing-client';
@@ -20,8 +22,9 @@ export default function ManufacturingPage() {
     <div className="flex min-h-screen flex-col bg-[#F6F9FC]">
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-1">
-        <JsonLd data={breadcrumbs} />
+        <JsonLd data={[breadcrumbs, manufacturingLd]} />
         <ManufacturingClient />
+        <FaqSection items={MANUFACTURING_FAQS} aside="What brand owners ask us before they start." white={false} />
       </main>
       <Footer />
     </div>
